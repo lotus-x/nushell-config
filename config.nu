@@ -52,6 +52,8 @@ source ~/.zoxide.nu
 
 source $"($nu.cache-dir)/carapace.nu"
 
+source ~/.local/share/atuin/init.nu
+
 # oh my posh
 oh-my-posh init nu --config ~/nushell-config/oh-my-posh/catppuccin_latte.omp.json
 # oh-my-posh init nu
