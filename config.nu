@@ -21,8 +21,22 @@
 alias ll = ls -l
 alias la = ls -a
 
-# alias ua-drop-caches = sudo paccache -rk3; yay -Sc --aur --noconfirm
-# alias ua-update-all = export TMPFILE="$(mktemp)"; sudo true; rate-mirrors --save=$TMPFILE arch --max-delay=21600 && sudo mv /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist-backup && sudo mv $TMPFILE /etc/pacman.d/mirrorlist && ua-drop-caches && yay -Syyu --noconfirm
+def ua-drop-caches [] {
+  sudo paccache -rk3
+  yay -Sc --aur --noconfirm
+}
+alias ua-drop-caches = ua-drop-caches
+
+def ua-update-all [] {
+  let tempFile = (mktemp)
+  sudo true
+  rate-mirrors --save=($tempFile) arch --max-delay=21600
+  sudo mv /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist-backup
+  sudo mv ($tempFile) /etc/pacman.d/mirrorlist
+  ua-drop-caches
+  yay -Syyu --noconfirm
+}
+alias ua-update-all = ua-update-all
 
 alias k = kubectl
 alias t = terraform
