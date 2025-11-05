@@ -17,6 +17,21 @@
 # You can remove these comments if you want or leave
 # them for future reference.
 
+use std/util "path add"
+
+path add "~/.local/bin"
+
+$env.config.edit_mode = 'vi'
+
 $env.config.buffer_editor = "nvim"
+$env.EDITOR = "nvim"
+$env.VISUAL = "nvim"
 
 $env.config.show_banner = false
+
+$env.config.history.max_size = 10000
+
+$env.VOLTA_HOME = ($env.HOME | path join ".volta")
+path add ($env.VOLTA_HOME | path join "bin")
+
+zoxide init nushell | save -f ~/.zoxide.nu
