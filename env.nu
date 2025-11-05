@@ -34,4 +34,8 @@ $env.config.history.max_size = 10000
 $env.VOLTA_HOME = ($env.HOME | path join ".volta")
 path add ($env.VOLTA_HOME | path join "bin")
 
+$env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense' # optional
+mkdir $"($nu.cache-dir)"
+carapace _carapace nushell | save --force $"($nu.cache-dir)/carapace.nu"
+
 zoxide init nushell | save -f ~/.zoxide.nu
